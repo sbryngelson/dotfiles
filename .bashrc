@@ -217,29 +217,45 @@ if [ -x "$(command -v sacct)" ]; then
     alias q='squeue -S "i" --format="%.9i %.11P %.30j %.8u %.8T %.10M %.12l %.6D %C" | grep --color=auto     "$(whoami)\|$"'
 fi 
 
-# `ls after `cd`
-prompt_cmd () {
-    echo -ne '\033]0;'"$(dirs)"'\a' >&2
-}
+# `ls` after `cd`; interactive terminal shells only
+if [[ $- == *i* ]] && __tty=$(tty 2>/dev/null); then
+    prompt_cmd() {
+        printf '\033]0;%s\a' "$(dirs)" >&2
+    }
 
-export PROMPT_COMMAND=prompt_cmd
-#each console has its own file to save PWD
-PrevDir=$(tty) 
-PrevDir=/tmp/prev-dir${PrevDir////-}
-#don't ls when shell launched
-echo $PWD > $PrevDir
-LsAfterCd() {
-    [[ "${TERM_PROGRAM:-}" == "vscode" || "${TERM_PROGRAM:-}" == "cursor" ]] && return 0
-    [[ -n "${IN_CURSOR:-}" ]] && return 0
+    export PROMPT_COMMAND=prompt_cmd
 
-    [[ "$(< "$PrevDir")" == "$PWD" ]] && return 0
-    ls
-    echo "$PWD" > "$PrevDir"
-}
-export PROMPT_COMMAND="LsAfterCd;$PROMPT_COMMAND"
+    # Use a suitable runtime directory on macOS and Linux
+    __state_dir=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}
+    if [[ ! -d "$__state_dir" || ! -w "$__state_dir" ]]; then
+        __state_dir=/tmp
+    fi
 
-shopt -s histappend           # Append to the history file on exit
-PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
+    # Each terminal gets its own file for saving PWD
+    PrevDir="${__state_dir%/}/bash-prev-dir-${UID}-${__tty//\//-}"
+    printf '%s\n' "$PWD" > "$PrevDir"
+
+    LsAfterCd() {
+        [[ "${TERM_PROGRAM:-}" == "vscode" ||
+           "${TERM_PROGRAM:-}" == "cursor" ]] && return 0
+        [[ -n "${IN_CURSOR:-}" ]] && return 0
+
+        if [[ -r "$PrevDir" ]] &&
+           [[ "$(< "$PrevDir")" == "$PWD" ]]; then
+            return 0
+        fi
+
+        ls
+        printf '%s\n' "$PWD" > "$PrevDir"
+    }
+
+    export PROMPT_COMMAND="LsAfterCd;$PROMPT_COMMAND"
+
+    shopt -s histappend
+    PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
+
+    unset __tty __state_dir
+fi
 
 
 # Dotfile stuff
@@ -261,3 +277,6 @@ if [ -f '/Users/spencer/Downloads/google-cloud-sdk/completion.bash.inc' ]; then 
 
 # Created by `pipx` on 2026-06-27 22:02:46
 export PATH="$PATH:/Users/spencer/.local/bin"
+
+alias notes="$HOME/Fixed/notes"
+
