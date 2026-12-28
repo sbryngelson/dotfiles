@@ -8,4 +8,5 @@ augroup filetypedetect
     au! BufRead,BufNewFile *.fypp setfiletype fortran
     au! BufRead,BufNewFile *.fpp setfiletype fortran
     au! BufRead,BufNewFile *.mlir setfiletype mlir
+    au! BufRead,BufNewFile *.metal setfiletype metal
 augroup END

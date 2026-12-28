@@ -285,6 +285,17 @@
                 {
                     "identifiers": {
                         "is_keyboard": true,
+                        "is_pointing_device": true,
+                        "product_id": 4403,
+                        "vendor_id": 13364
+                    },
+                    "ignore": false,
+                    "manipulate_caps_lock_led": false,
+                    "mouse_swap_wheel": false
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
                         "product_id": 835,
                         "vendor_id": 1452
                     },
