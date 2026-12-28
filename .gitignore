@@ -195,3 +195,18 @@ perl5
 .homebrew/
 .vnc
 .vscode-shared/
+
+# Private: credentials, sessions and per-machine SSH hosts
+.ssh/authorized_keys
+.ssh/config.local
+.ssh/config.bak*
+.config/codexbar/
+.config/dalfox/
+.config/freefall/
+.config/gt-vpn/
+.config/nsf-bird/
+.config/openskydive/
+.exp-code/
+.expo/
+.gemini/
+.semgrep/
