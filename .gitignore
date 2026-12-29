@@ -198,7 +198,7 @@ perl5
 
 # Private: credentials, sessions and per-machine SSH hosts
 .ssh/authorized_keys
-.ssh/config.local
+.ssh/config.local*
 .ssh/config.bak*
 .config/codexbar/
 .config/dalfox/
@@ -210,3 +210,19 @@ perl5
 .expo/
 .gemini/
 .semgrep/
+
+# Large folders and app state (use `git add -f` to track something in here)
+/Models/
+/live/
+/tools/
+/.dropbox_bi/
+/.freefall/
+/.lima/
+/.parallel/
+/.pytensor/
+/.swiftpm/
+/.config/cagent/
+/.config/rasa/
+/.config/rizin/
+/.config/swiftbar/
+/.config/wireshark/

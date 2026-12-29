@@ -15,6 +15,12 @@
   pager = true
 [pull]
 	rebase = false
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rerere]
+	enabled = true
 [init]
 	defaultBranch = master
 [url "https://"]

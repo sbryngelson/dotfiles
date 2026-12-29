@@ -277,12 +277,6 @@ alias installfd="cd ~ && curl https://sh.rustup.rs -sSf | sh && source $HOME/.ca
 [ -f "/Users/spencer/.local/share/mfc/completions/mfc.bash" ] && source "/Users/spencer/.local/share/mfc/completions/mfc.bash"
 
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/spencer/Downloads/google-cloud-sdk/path.bash.inc' ]; then . '/Users/spencer/Downloads/google-cloud-sdk/path.bash.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/spencer/Downloads/google-cloud-sdk/completion.bash.inc' ]; then . '/Users/spencer/Downloads/google-cloud-sdk/completion.bash.inc'; fi
-
 # Created by `pipx` on 2026-06-27 22:02:46
 export PATH="$PATH:/Users/spencer/.local/bin"
 
