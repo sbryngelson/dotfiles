@@ -33,3 +33,6 @@
 # Optional truly-per-machine overrides (gitignored; need not exist). Last wins.
 [include]
 	path = ~/.gitconfig.local
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/

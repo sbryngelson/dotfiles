@@ -177,13 +177,13 @@ function DIR_LAST {
 
 # Improve some commands
 if [ -x "$(command -v gls)" ]; then
-    alias ls='gls -GFhN --color=always --group-directories-first'
+    alias ls='gls -GhN --classify=auto --color=auto --group-directories-first'
 else
-    alias ls='ls -GFh --color'
+    alias ls='ls -GFh --color=auto'
 fi
 
-if [ -x "$(command -v colordiff)" ]; then
-    alias diff='colordiff'
+if command diff --color=auto /dev/null /dev/null >/dev/null 2>&1; then
+    alias diff='diff --color=auto'
 fi
 
 # Website
