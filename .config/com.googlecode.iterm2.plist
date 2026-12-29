@@ -32,20 +32,12 @@
 	<true/>
 	<key>AllowDragOfTabIntoNewWindow</key>
 	<false/>
+	<key>AlwaysOpenWindowAtStartup</key>
+	<false/>
 	<key>AlwaysUseLineStyleMarks</key>
 	<false/>
 	<key>AnimateDimming</key>
 	<false/>
-	<key>AppleAntiAliasingThreshold</key>
-	<integer>1</integer>
-	<key>ApplePressAndHoldEnabled</key>
-	<false/>
-	<key>AppleScrollAnimationEnabled</key>
-	<integer>0</integer>
-	<key>AppleSmoothFixedFontsSizeThreshold</key>
-	<integer>1</integer>
-	<key>AppleWindowTabbingMode</key>
-	<string>manual</string>
 	<key>AutoHideTmuxClientSession</key>
 	<true/>
 	<key>BracketedPasteMode</key>
@@ -5962,7 +5954,7 @@ Maximize Active Pane</string>
 	<key>OpenBookmark</key>
 	<false/>
 	<key>OpenNoWindowsAtStartup</key>
-	<true/>
+	<false/>
 	<key>OpenTmuxWindowsIn</key>
 	<integer>0</integer>
 	<key>OptionClickMovesCursor</key>
@@ -6016,6 +6008,8 @@ Maximize Active Pane</string>
 	<false/>
 	<key>QuitWhenAllWindowsClosed</key>
 	<false/>
+	<key>RestoreWindowsToSameSpaces</key>
+	<true/>
 	<key>RightCommand</key>
 	<integer>8</integer>
 	<key>RightOption</key>
@@ -6088,6 +6082,8 @@ Maximize Active Pane</string>
 	<true/>
 	<key>VisualIndicatorForEsc</key>
 	<false/>
+	<key>WarnAboutSecureKeyboardInputWithOpenCommand</key>
+	<false/>
 	<key>WebKitDefaultFontSize</key>
 	<integer>11</integer>
 	<key>WebKitStandardFont</key>
@@ -6100,40 +6096,41 @@ Maximize Active Pane</string>
 	<string>/-+\~_.</string>
 	<key>Workgroups</key>
 	<data>
-	W3sic2Vzc2lvbnMiOlt7InRvb2xiYXJJdGVtcyI6W3sia2luZCI6Im1vZGVTd2l0Y2hl
-	ciJ9LHsia2luZCI6ImdpdFN0YXR1cyJ9XSwicGVyRmlsZUNvbW1hbmQiOiIiLCJtb2Rl
-	IjoicmVndWxhciIsImNvbW1hbmQiOiIiLCJ1cmxTdHJpbmciOiIiLCJkaXNwbGF5TmFt
-	ZSI6IkNoYXQiLCJ1bmlxdWVJZGVudGlmaWVyIjoiYnVpbHRpbi5jbGF1ZGVDb2RlLm1h
-	aW4iLCJraW5kIjp7ImtpbmQiOiJyb290In19LHsicGVyRmlsZUNvbW1hbmQiOiJnaXQg
-	ZGlmZnRvb2wgLXkgLXggdmltZGlmZiBcXChnaXRCYXNlKSAtLSBcXChmaWxlKSIsInRv
-	b2xiYXJJdGVtcyI6W3sia2luZCI6Im1vZGVTd2l0Y2hlciJ9LHsia2luZCI6ImNoYW5n
-	ZWRGaWxlU2VsZWN0b3IifSx7ImtpbmQiOiJnaXRCYXNlU2VsZWN0b3IifSx7ImZvcndh
-	cmRTaG9ydGN1dCI6eyJzZXJpYWxpemVkIjoiMHhmNzAzLTB4MzQwMDAwLTB4N2MifSwi
-	YmFja1Nob3J0Y3V0Ijp7InNlcmlhbGl6ZWQiOiIweGY3MDItMHgzNDAwMDAtMHg3YiJ9
-	LCJraW5kIjoibmF2aWdhdGlvbiIsInJlbG9hZFNob3J0Y3V0Ijp7InNlcmlhbGl6ZWQi
-	OiIweDcyLTB4MTAwMDAwLTB4ZiJ9fV0sIm1vZGUiOiJkaWZmIiwiY29tbWFuZCI6Imdp
-	dCBkaWZmdG9vbCAteSAteCB2aW1kaWZmIFxcKGdpdEJhc2UpIiwidXJsU3RyaW5nIjoi
-	IiwiZGlzcGxheU5hbWUiOiJEaWZmIiwicGFyZW50SUQiOiJidWlsdGluLmNsYXVkZUNv
-	ZGUubWFpbiIsInVuaXF1ZUlkZW50aWZpZXIiOiJidWlsdGluLmNsYXVkZUNvZGUuZGlm
-	ZiIsImtpbmQiOnsia2luZCI6InBlZXIifX0seyJwZXJGaWxlQ29tbWFuZCI6IiIsInRv
-	b2xiYXJJdGVtcyI6W3sia2luZCI6Im1vZGVTd2l0Y2hlciJ9LHsic2hvcnRjdXQiOnsi
-	c2VyaWFsaXplZCI6IjB4NzItMHgxMDAwMDAtMHhmIn0sImtpbmQiOiJyZWxvYWQifV0s
-	Im1vZGUiOiJjb2RlUmV2aWV3IiwiY29tbWFuZCI6ImNsYXVkZSBcXChjb2RlUmV2aWV3
-	UHJvbXB0KSAtLWFwcGVuZC1zeXN0ZW0tcHJvbXB0LWZpbGUgJ1xcKGNvZGVSZXZpZXdT
-	eXN0ZW1Qcm9tcHRGaWxlKScgLS1zZXR0aW5ncyAnXFwoaXRlcm0yLmFwcEJ1bmRsZVBh
-	dGgpXC9Db250ZW50c1wvUmVzb3VyY2VzXC9jb2RlLXJldmlldy1zZXR0aW5ncy50eHQn
-	IiwidXJsU3RyaW5nIjoiIiwiZGlzcGxheU5hbWUiOiJDb2RlIFJldmlldyIsInBhcmVu
-	dElEIjoiYnVpbHRpbi5jbGF1ZGVDb2RlLm1haW4iLCJ1bmlxdWVJZGVudGlmaWVyIjoi
-	YnVpbHRpbi5jbGF1ZGVDb2RlLnJldmlldyIsImtpbmQiOnsia2luZCI6InBlZXIifX1d
-	LCJuYW1lIjoiQ2xhdWRlIENvZGUiLCJ1bmlxdWVJZGVudGlmaWVyIjoiYnVpbHRpbi5j
-	bGF1ZGVDb2RlIn1d
+	W3sic2Vzc2lvbnMiOlt7InVuaXF1ZUlkZW50aWZpZXIiOiJidWlsdGluLmNsYXVkZUNv
+	ZGUubWFpbiIsImRpc3BsYXlOYW1lIjoiQ2hhdCIsImtpbmQiOnsia2luZCI6InJvb3Qi
+	fSwidXJsU3RyaW5nIjoiIiwiY29tbWFuZCI6IiIsInBlckZpbGVDb21tYW5kIjoiIiwi
+	dG9vbGJhckl0ZW1zIjpbeyJraW5kIjoibW9kZVN3aXRjaGVyIn0seyJraW5kIjoiZ2l0
+	U3RhdHVzIn0seyJraW5kIjoiYXV0b1JlcXVlc3RSZXZpZXdXaGVuSWRsZSJ9XSwibW9k
+	ZSI6InJlZ3VsYXIifSx7InVuaXF1ZUlkZW50aWZpZXIiOiJidWlsdGluLmNsYXVkZUNv
+	ZGUuZGlmZiIsImRpc3BsYXlOYW1lIjoiRGlmZiIsImtpbmQiOnsia2luZCI6InBlZXIi
+	fSwidXJsU3RyaW5nIjoiIiwiY29tbWFuZCI6ImdpdCBkaWZmdG9vbCAteSAteCB2aW1k
+	aWZmIFxcKGdpdEJhc2UpIiwicGVyRmlsZUNvbW1hbmQiOiJnaXQgZGlmZnRvb2wgLXkg
+	LXggdmltZGlmZiBcXChnaXRCYXNlKSAtLSBcXChmaWxlKSIsInBhcmVudElEIjoiYnVp
+	bHRpbi5jbGF1ZGVDb2RlLm1haW4iLCJ0b29sYmFySXRlbXMiOlt7ImtpbmQiOiJtb2Rl
+	U3dpdGNoZXIifSx7ImtpbmQiOiJjaGFuZ2VkRmlsZVNlbGVjdG9yIn0seyJraW5kIjoi
+	Z2l0QmFzZVNlbGVjdG9yIn0seyJmb3J3YXJkU2hvcnRjdXQiOnsic2VyaWFsaXplZCI6
+	IjB4ZjcwMy0weDM0MDAwMC0weDdjIn0sImJhY2tTaG9ydGN1dCI6eyJzZXJpYWxpemVk
+	IjoiMHhmNzAyLTB4MzQwMDAwLTB4N2IifSwia2luZCI6Im5hdmlnYXRpb24iLCJyZWxv
+	YWRTaG9ydGN1dCI6eyJzZXJpYWxpemVkIjoiMHg3Mi0weDEwMDAwMC0weGYifX1dLCJt
+	b2RlIjoiZGlmZiJ9LHsidW5pcXVlSWRlbnRpZmllciI6ImJ1aWx0aW4uY2xhdWRlQ29k
+	ZS5yZXZpZXciLCJkaXNwbGF5TmFtZSI6IkNvZGUgUmV2aWV3Iiwia2luZCI6eyJraW5k
+	IjoicGVlciJ9LCJ1cmxTdHJpbmciOiIiLCJjb21tYW5kIjoiY2xhdWRlIFxcKGNvZGVS
+	ZXZpZXdQcm9tcHQpIC0tYXBwZW5kLXN5c3RlbS1wcm9tcHQtZmlsZSAnXFwoY29kZVJl
+	dmlld1N5c3RlbVByb21wdEZpbGUpJyAtLXNldHRpbmdzICdcXChpdGVybTIuYXBwQnVu
+	ZGxlUGF0aClcL0NvbnRlbnRzXC9SZXNvdXJjZXNcL2NvZGUtcmV2aWV3LXNldHRpbmdz
+	LnR4dCciLCJwZXJGaWxlQ29tbWFuZCI6IiIsInBhcmVudElEIjoiYnVpbHRpbi5jbGF1
+	ZGVDb2RlLm1haW4iLCJ0b29sYmFySXRlbXMiOlt7ImtpbmQiOiJtb2RlU3dpdGNoZXIi
+	fSx7InNob3J0Y3V0Ijp7InNlcmlhbGl6ZWQiOiIweDcyLTB4MTAwMDAwLTB4ZiJ9LCJr
+	aW5kIjoicmVsb2FkIn0seyJraW5kIjoiYXV0b1NlbmRDbGlwcGluZ3NXaGVuSWRsZSJ9
+	XSwibW9kZSI6ImNvZGVSZXZpZXcifV0sIm5hbWUiOiJDbGF1ZGUgQ29kZSIsInVuaXF1
+	ZUlkZW50aWZpZXIiOiJidWlsdGluLmNsYXVkZUNvZGUifV0=
 	</data>
 	<key>disableMetalWhenUnplugged</key>
 	<false/>
 	<key>findIgnoreCase_iTerm</key>
 	<true/>
 	<key>findMode_iTerm</key>
-	<integer>0</integer>
+	<integer>2</integer>
 	<key>findRegex_iTerm</key>
 	<false/>
 	<key>kCPFavoritesUserDefaultsKey</key>

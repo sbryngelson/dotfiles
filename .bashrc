@@ -35,7 +35,14 @@ bind '"\e[Z": menu-complete-backward'
 # Basics
 export EDITOR=vim
 export VISUAL="$EDITOR"
-export TERM=xterm-256color
+# tmux sets its own TERM; don't override it there
+[ -z "${TMUX:-}" ] && export TERM=xterm-256color
+
+# History: keep plenty, skip consecutive repeats, record timestamps
+HISTSIZE=100000
+HISTFILESIZE=100000
+HISTCONTROL=ignoredups
+HISTTIMEFORMAT='%F %T  '
 
 # Directory navigation
 alias ..='cd ..'
@@ -126,7 +133,8 @@ if [ -x "$(command -v fzf)" ]; then
         HISTTIMEFORMAT= history           \
           | tac                            \
           | sed -E 's/^ *[0-9]+[* ]+//'    \
-          | fzf --tac --height=40% \
+          | awk '!seen[$0]++'              \
+          | fzf --height=40% --scheme=history \
                 --bind='ctrl-r:toggle-sort' \
                 --query="$READLINE_LINE"
       ) || return                         # ^-- Esc/CTRL-C exits cleanly
